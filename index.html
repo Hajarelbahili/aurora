@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link href="style.css" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header>
+      <nav class="container">
+        <div class="navbar-logo">Aurora</div>
+
+        <div class="nav-menu">
+          <ul class="nav-links">
+            <li><a href="#">MODELS</a></li>
+            <li><a href="#">PERFORMANCE</a></li>
+            <li><a href="#">TECHNOLOGY</a></li>
+            <li><a href="#">EXPERIENCE</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="navbar-book">
+          <button class="button-book" data-text="Awesome">
+            <span class="actual-text">&nbsp;BOOK A TEST DRIVE&nbsp;</span>
+            <span aria-hidden="true" class="hover-text"
+              >&nbsp;BOOK A TEST DRIVE&nbsp;</span
+            >
+          </button>
+        </div>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </nav>
+      <div class="nav-overlay"></div>
+
+      <div class="header-container">
+        <h1 class="hero-text">The future <br />moves first</h1>
+        <p>
+          Designed for those who expect more than speed. <br />Built for those
+          who demand excellence.
+        </p>
+        <button class="neon-btn">DISCOVER</button>
+      </div>
+    </header>
+    <section class="car-showcase">
+      <div class="car-showcase__container">
+        <div class="car-showcase__image">
+          /* <img src="" alt="Aurora GT" />*/
+        </div>
+
+        <div class="car-showcase__content">
+          <div class="car-showcase__header">
+            <h2 class="car-showcase__title">AURORA GT</h2>
+            <p class="car-showcase__subtitle">Performance Beyond Limits</p>
+          </div>
+
+          <p class="car-showcase__description">
+            Every curve has been designed with a purpose.<br />
+            Combining cutting-edge technology, refined luxury, and exceptional
+            performance, the AURORA GT redefines the modern driving experience.
+          </p>
+
+          <div class="car-showcase__stats">
+            <div class="stat-card">
+              <i
+                class="fa fa-lightbulb stat-card__icon"
+                style="font-size: 24px"
+              ></i>
+              <p>
+                <span class="stat-card__value">820</span>
+                <span class="stat-card__unite">km</span>
+              </p>
+              <p class="stat-card__label">Electric</p>
+            </div>
+
+            <div class="stat-card">
+              <i class="fa fa-bolt stat-card__icon" style="font-size: 24px"></i>
+              <p>
+                <span class="stat-card__value">2.4</span>
+                <span class="stat-card__unite">s</span>
+              </p>
+
+              <p class="stat-card__label">0-100 KM/H</p>
+            </div>
+
+            <div class="stat-card">
+              <i
+                class="fa fa-tachometer stat-card__icon"
+                style="font-size: 24px"
+              ></i>
+              <p>
+                <span class="stat-card__value">340</span>
+                <span class="stat-card__unite">km/h</span>
+              </p>
+
+              <p class="stat-card__label">Top Speed</p>
+            </div>
+
+            <div class="stat-card">
+              <i
+                class="fa fa-diamond stat-card__icon"
+                style="font-size: 24px"
+              ></i>
+              <p>
+                <span class="stat-card__value">10</span>
+                <span class="stat-card__unite">years</span>
+              </p>
+
+              <p class="stat-card__label">Innovation & Excellence</p>
+            </div>
+          </div>
+
+          <button class="neon-btn car-showcase-btn">MORE</button>
+        </div>
+      </div>
+      <div class="features">
+        <h2 class="features__title">TECHNOLOGY & INNOVATION</h2>
+
+        <div class="features__grid">
+          <article class="feature-card">
+            <figure class="feature-card__image">
+              <img src="imgs/led.webp" alt="AERODYNAMIC DESIGN" />
+            </figure>
+
+            <div class="feature-card__content">
+              <span class="feature-card__heading"> AERODYNAMIC DESIGN </span>
+
+              <span class="feature-card__description">
+                Crafted to maximize efficiency, stability and visual impact.
+              </span>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <figure class="feature-card__image">
+              <img src="imgs/sieges.webp" alt="PREMIUM INTERIOR" />
+            </figure>
+
+            <div class="feature-card__content">
+              <span class="feature-card__heading"> PREMIUM INTERIOR </span>
+
+              <span class="feature-card__description">
+                Luxury materials combined with advanced comfort technologies.
+              </span>
+            </div>
+          </article>
+
+          <article class="feature-card feature-card">
+            <figure class="feature-card__image">
+              <img src="imgs/board.webp" alt="ADVANCED CONNECTIVITY" />
+            </figure>
+
+            <div class="feature-card__content">
+              <span class="feature-card__heading"> ADVANCED CONNECTIVITY </span>
+
+              <span class="feature-card__description">
+                Stay connected through a seamless digital driving experience.
+              </span>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="car-range">
+        <p class="car-range__subtitle">GAMME AURORA</p>
+        <p class="car-range__title">Choose your drive</p>
+
+        <div class="car-range__slider">
+          <div class="car-range__arrow-btn">
+            <button class="car-range__arrow car-range__arrow--prev">
+              &lt;
+            </button>
+          </div>
+
+          <div class="car-range__track-wrapper">
+            <div class="car-range__track">
+              <figure class="car-card">
+                <img
+                  class="car-card__image"
+                  src="imgs/aurora_one.webp"
+                  alt=""
+                />
+                <figcaption class="car-card__content">
+                  <h3 class="car-card__title">AURORA ONE</h3>
+                </figcaption>
+              </figure>
+
+              <figure class="car-card car-card--active">
+                <img class="car-card__image" src="imgs/Gt_rouge.webp" alt="" />
+                <figcaption class="car-card__content">
+                  <h3 class="car-card__title">AURORA GT</h3>
+                </figcaption>
+              </figure>
+
+              <figure class="car-card">
+                <img class="car-card__image" src="imgs/aurora_s.webp" alt="" />
+                <figcaption class="car-card__content">
+                  <h3 class="car-card__title">AURORA S</h3>
+                </figcaption>
+              </figure>
+
+              <figure class="car-card">
+                <img
+                  class="car-card__image"
+                  src="imgs/aurora_concept.webp"
+                  alt=""
+                />
+                <figcaption class="car-card__content">
+                  <h3 class="car-card__title">AURORA CONCEPT</h3>
+                </figcaption>
+              </figure>
+
+              <figure class="car-card">
+                <img
+                  class="car-card__image"
+                  src="imgs/aurora_Offroad.webp"
+                  alt=""
+                />
+                <figcaption class="car-card__content">
+                  <h3 class="car-card__title">AURORA OFFROAD</h3>
+                </figcaption>
+              </figure>
+
+              <figure class="car-card">
+                <img class="car-card__image" src="imgs/aurora_VX.webp" alt="" />
+                <figcaption class="car-card__content">
+                  <h3 class="car-card__title">AURORA VX</h3>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="car-range__arrow-btn">
+            <button class="car-range__arrow car-range__arrow--next">
+              &gt;
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
