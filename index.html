@@ -17,6 +17,10 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+
+
   </head>
   <body>
     <header>
@@ -65,29 +69,27 @@
       </div>
     </header>
     <section class="car-showcase">
+      
       <div class="car-showcase__container">
-        <div class="car-showcase__image">
-          /* <img src="" alt="Aurora GT" />*/
-        </div>
-
         <div class="car-showcase__content">
-          <div class="car-showcase__header">
-            <h2 class="car-showcase__title">AURORA GT</h2>
-            <p class="car-showcase__subtitle">Performance Beyond Limits</p>
+        <div class="car-showcase__header">
+          <h2 class="car-showcase__title">AURORA GT</h2>
+          <p class="car-showcase__subtitle">Performance Beyond Limits</p>
           </div>
-
           <p class="car-showcase__description">
             Every curve has been designed with a purpose.<br />
             Combining cutting-edge technology, refined luxury, and exceptional
             performance, the AURORA GT redefines the modern driving experience.
           </p>
-
+           <button class="neon-btn car-showcase-btn">MORE</button>
+        
+        </div>
+        
           <div class="car-showcase__stats">
             <div class="stat-card">
-              <i
-                class="fa fa-lightbulb stat-card__icon"
-                style="font-size: 24px"
-              ></i>
+              <div class="stat-card__icon">
+  <i class="fa fa-lightbulb"></i>
+</div>
               <p>
                 <span class="stat-card__value">820</span>
                 <span class="stat-card__unite">km</span>
@@ -96,7 +98,9 @@
             </div>
 
             <div class="stat-card">
-              <i class="fa fa-bolt stat-card__icon" style="font-size: 24px"></i>
+              <div class="stat-card__icon">
+  <i class="fa fa-bolt"></i>
+</div>
               <p>
                 <span class="stat-card__value">2.4</span>
                 <span class="stat-card__unite">s</span>
@@ -106,10 +110,9 @@
             </div>
 
             <div class="stat-card">
-              <i
-                class="fa fa-tachometer stat-card__icon"
-                style="font-size: 24px"
-              ></i>
+                <div class="stat-card__icon">
+  <i class="fa fa-tachometer "></i>
+</div>
               <p>
                 <span class="stat-card__value">340</span>
                 <span class="stat-card__unite">km/h</span>
@@ -119,10 +122,9 @@
             </div>
 
             <div class="stat-card">
-              <i
-                class="fa fa-diamond stat-card__icon"
-                style="font-size: 24px"
-              ></i>
+              <div class="stat-card__icon">
+  <i class="fa fa-diamond"></i>
+</div>
               <p>
                 <span class="stat-card__value">10</span>
                 <span class="stat-card__unite">years</span>
@@ -132,7 +134,12 @@
             </div>
           </div>
 
-          <button class="neon-btn car-showcase-btn">MORE</button>
+         </div>
+      </div>
+      <div class="car-showcase__3d">
+        <div class="car-showcase__image">
+          /* <img src="" alt="Aurora GT" />*/
+           <span class="car-showcase-label">luxury <br/> lifestyle</span>
         </div>
       </div>
       <div class="features">
@@ -257,6 +264,446 @@
           </div>
         </div>
       </div>
+      <div class="car-configurator">
+  <div class="car-configurator__container">
+
+    <div class="car-configurator__content">
+
+      <div class="car-configurator__header">
+        <p class="car-configurator__title">CREATE YOUR AURORA</p>
+        <p class="car-configurator__description">
+          Customize every detail and create a vehicle that reflects your vision.
+        </p>
+      </div>
+
+      <!-- COLORS -->
+      <div class="config-option">
+        <p class="config-option__label">COLORS</p>
+
+        <div class="config-option__choices">
+          <div class="config-option__item"  id="color-black" data-image="imgs/black.webp"   data-type="exterior"
+>
+            <span class="infos-sup">Black</span>
+          </div>
+
+          <div class="config-option__item"  id="color-red" data-image="imgs/red.webp"   data-type="exterior"
+>
+            <span class="infos-sup">Red</span>
+          </div>
+
+         
+
+          <div class="config-option__item"  id="color-grey" data-image="imgs/grey.webp"   data-type="exterior"
+>
+            <span class="infos-sup">Grey</span>
+          </div>
+           <div class="config-option__item"  id="color-blue" data-image="imgs/blue.webp"   data-type="exterior"
+>
+            <span class="infos-sup">Blue</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- WHEELS -->
+      <div class="config-option">
+        <p class="config-option__label">WHEELS</p>
+
+        <div class="config-option__choices">
+          <div class="config-option__item">
+  <img src="imgs/car-tire.png" alt="Wheel icon">
+            <span class="infos-sup">Sport</span>
+          </div>
+
+          <div class="config-option__item">
+            
+  <img src="imgs/car-tire (1).png" alt="Wheel icon">
+            <span class="infos-sup">Performance</span>
+          </div>
+
+          <div class="config-option__item">
+            <img src="imgs/car-tire (2).png" alt="Wheel icon">
+            <span class="infos-sup">Carbon</span>
+          </div>
+
+          <div class="config-option__item">
+            <img src="imgs/car-tire (3).png" alt="Wheel icon">
+            <span class="infos-sup">Premium</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERIOR -->
+      <div class="config-option">
+        <p class="config-option__label">INTERIOR</p>
+
+        <div class="config-option__choices">
+          <div class="config-option__item"  id="color-interior-black" data-image="imgs/sieges.webp"   data-type="interior">
+            <span class="infos-sup">Black</span>
+          </div>
+
+          <div class="config-option__item" id="color-interior-burgundy" data-image="imgs/siege_rouge.webp"   data-type="interior">
+            <span class="infos-sup">Burgundy</span>
+          </div>
+
+          <div class="config-option__item" id="color-interior-beige" data-image="imgs/siege_beige.webp"   data-type="interior">
+            <span class="infos-sup">Beige</span>
+          </div>
+
+          <div class="config-option__item" id="color-interior-maroon" data-image="imgs/siege_marron.webp"   data-type="interior">
+            <span class="infos-sup">Maroon</span>
+          </div>
+        </div>
+      </div>
+
+      <a class="car-configurator__btn ">
+        CONFIGURE NOW
+      </a>
+
+    </div>
+
+    <div class="car-configurator__preview">
+       <img id="carImage"   class="image--exterior"
+  src="imgs/black.webp" alt="Aurora GT" />
+    </div>
+
+  </div>
+</div>
+
+      <div class="testimonials">
+
+  <div class="testimonials__header">
+    <h3 class="testimonials__title">
+      TRUSTED BY DRIVERS WORLDWIDE
+    </h3>
+  </div>
+<div class="testimonials__slider">
+  <div class="testimonials__track">
+
+    <div class="testimonials__slide">
+    <article class="testimonial-card">
+
+      <div class="testimonial-card__quote">
+        <img
+          src="imgs/guillemet.png"
+          alt="Quote icon"
+        >
+      </div>
+
+      <p class="testimonial-card__text">
+       A driving experience unlike anything
+I have ever experienced.
+
+The balance between luxury and
+performance is simply remarkable.
+      </p>
+
+      <div class="testimonial-card__author">
+
+        <div class="testimonial-card__avatar">
+          <img
+            src="imgs/c7.webp"
+            alt="Loue"
+          >
+        </div>
+
+        <div class="testimonial-card__info">
+          <p class="testimonial-card__name">Julien Martin</p>
+          <p class="testimonial-card__role">Entrepreneur</p>
+        </div>
+
+      </div>
+
+    </article>
+    <article class="testimonial-card">
+
+      <div class="testimonial-card__quote">
+        <img
+          src="imgs/guillemet.png"
+          alt="Quote icon"
+        >
+      </div>
+
+      <p class="testimonial-card__text">
+        The technology feels years ahead
+of the competition.
+
+Everything has been designed with
+precision and purpose.
+      </p>
+
+      <div class="testimonial-card__author">
+
+        <div class="testimonial-card__avatar">
+          <img
+            src="imgs/c7.webp"
+            alt="Loue"
+          >
+        </div>
+
+        <div class="testimonial-card__info">
+          <p class="testimonial-card__name">Sophie Laurent</p>
+          <p class="testimonial-card__role">Architect</p>
+        </div>
+
+      </div>
+
+    </article>
+    <article class="testimonial-card">
+
+      <div class="testimonial-card__quote">
+        <img
+          src="imgs/guillemet.png"
+          alt="Quote icon"
+        >
+      </div>
+
+      <p class="testimonial-card__text">
+Elegant, powerful and incredibly
+comfortable.
+
+AURORA completely changed my
+expectations of electric vehicles.      </p>
+
+      <div class="testimonial-card__author">
+
+        <div class="testimonial-card__avatar">
+          <img
+            src="imgs/c7.webp"
+            alt="Loue"
+          >
+        </div>
+
+        <div class="testimonial-card__info">
+          <p class="testimonial-card__name">Thomas Dubois</p>
+          <p class="testimonial-card__role">Professional Driver</p>
+        </div>
+
+      </div>
+
+    </article>
+    </div>
+
+   <div class="testimonials__slide">
+    <article class="testimonial-card">
+
+      <div class="testimonial-card__quote">
+        <img
+          src="imgs/guillemet.png"
+          alt="Quote icon"
+        >
+      </div>
+
+      <p class="testimonial-card__text">
+       2A driving experience unlike anything
+I have ever experienced.
+
+The balance between luxury and
+performance is simply remarkable.
+      </p>
+
+      <div class="testimonial-card__author">
+
+        <div class="testimonial-card__avatar">
+          <img
+            src="imgs/c7.webp"
+            alt="Loue"
+          >
+        </div>
+
+        <div class="testimonial-card__info">
+          <p class="testimonial-card__name">Julien Martin</p>
+          <p class="testimonial-card__role">Entrepreneur</p>
+        </div>
+
+      </div>
+
+    </article>
+    <article class="testimonial-card">
+
+      <div class="testimonial-card__quote">
+        <img
+          src="imgs/guillemet.png"
+          alt="Quote icon"
+        >
+      </div>
+
+      <p class="testimonial-card__text">
+        The technology feels years ahead
+of the competition.
+
+Everything has been designed with
+precision and purpose.
+      </p>
+
+      <div class="testimonial-card__author">
+
+        <div class="testimonial-card__avatar">
+          <img
+            src="imgs/c7.webp"
+            alt="Loue"
+          >
+        </div>
+
+        <div class="testimonial-card__info">
+          <p class="testimonial-card__name">Sophie Laurent</p>
+          <p class="testimonial-card__role">Architect</p>
+        </div>
+
+      </div>
+
+    </article>
+    <article class="testimonial-card">
+
+      <div class="testimonial-card__quote">
+        <img
+          src="imgs/guillemet.png"
+          alt="Quote icon"
+        >
+      </div>
+
+      <p class="testimonial-card__text">
+Elegant, powerful and incredibly
+comfortable.
+
+AURORA completely changed my
+expectations of electric vehicles.      </p>
+
+      <div class="testimonial-card__author">
+
+        <div class="testimonial-card__avatar">
+          <img
+            src="imgs/c7.webp"
+            alt="Loue"
+          >
+        </div>
+
+        <div class="testimonial-card__info">
+          <p class="testimonial-card__name">Thomas Dubois</p>
+          <p class="testimonial-card__role">Professional Driver</p>
+        </div>
+
+      </div>
+
+    </article>
+    </div>
+
+    <div class="testimonials__slide">
+    <article class="testimonial-card">
+
+      <div class="testimonial-card__quote">
+        <img
+          src="imgs/guillemet.png"
+          alt="Quote icon"
+        >
+      </div>
+
+      <p class="testimonial-card__text">
+       A driving experience unlike anything
+I have ever experienced.
+
+The balance between luxury and
+performance is simply remarkable.
+      </p>
+
+      <div class="testimonial-card__author">
+
+        <div class="testimonial-card__avatar">
+          <img
+            src="imgs/c7.webp"
+            alt="Loue"
+          >
+        </div>
+
+        <div class="testimonial-card__info">
+          <p class="testimonial-card__name">Julien Martin</p>
+          <p class="testimonial-card__role">Entrepreneur</p>
+        </div>
+
+      </div>
+
+    </article>
+    <article class="testimonial-card">
+
+      <div class="testimonial-card__quote">
+        <img
+          src="imgs/guillemet.png"
+          alt="Quote icon"
+        >
+      </div>
+
+      <p class="testimonial-card__text">
+        The technology feels years ahead
+of the competition.
+
+Everything has been designed with
+precision and purpose.
+      </p>
+
+      <div class="testimonial-card__author">
+
+        <div class="testimonial-card__avatar">
+          <img
+            src="imgs/c7.webp"
+            alt="Loue"
+          >
+        </div>
+
+        <div class="testimonial-card__info">
+          <p class="testimonial-card__name">Sophie Laurent</p>
+          <p class="testimonial-card__role">Architect</p>
+        </div>
+
+      </div>
+
+    </article>
+    <article class="testimonial-card">
+
+      <div class="testimonial-card__quote">
+        <img
+          src="imgs/guillemet.png"
+          alt="Quote icon"
+        >
+      </div>
+
+      <p class="testimonial-card__text">
+Elegant, powerful and incredibly
+comfortable.
+
+AURORA completely changed my
+expectations of electric vehicles.      </p>
+
+      <div class="testimonial-card__author">
+
+        <div class="testimonial-card__avatar">
+          <img
+            src="imgs/c7.webp"
+            alt="Loue"
+          >
+        </div>
+
+        <div class="testimonial-card__info">
+          <p class="testimonial-card__name">Thomas Dubois</p>
+          <p class="testimonial-card__role">Professional Driver</p>
+        </div>
+
+      </div>
+
+    </article>
+    </div>
+
+
+  </div>
+</div>
+
+  <div class="testimonials__pagination">
+    <input type="radio" name="slider" id="slide1" checked>
+    <input type="radio" name="slider" id="slide2">
+    <input type="radio" name="slider" id="slide3">
+  </div>
+
+</div>
     </section>
+     <script src="script.js"></script>
+     <script src="main.js"></script>
   </body>
 </html>

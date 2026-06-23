@@ -19,7 +19,7 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closeNavigation();
 });
 
-/*// Infinite Auto-Scrolling Carousel*/
+/*// Infinite Auto-Scrolling Carousel*
 const track = document.querySelector(".team-track");
 
 track.innerHTML += track.innerHTML;
@@ -39,49 +39,43 @@ function slide() {
   requestAnimationFrame(slide);
 }
 
-slide();
+slide();*/
 
 /** Infinite Auto-Scrolling Carousel */
-const cards = document.querySelectorAll(".galerie-card");
+/*change img*/
+const carImage = document.querySelector(".car-configurator__preview img");
 
-let current = 0;
+const colorOptions = document.querySelectorAll(".config-option__item");
 
-function updateCarousel() {
-  const total = cards.length;
-
-  cards.forEach((card, index) => {
-    let offset = index - current;
-
-    if (offset < -total / 2) offset += total;
-    if (offset > total / 2) offset -= total;
-
-    card.style.zIndex = total - Math.abs(offset);
-
-    if (offset === 0) {
-      card.style.transform = "translate(-50%, -50%) scale(1.3)";
-      card.style.opacity = "1";
-    } else if (offset === -1) {
-      card.style.transform = "translate(calc(-50% - 280px), -50%) scale(0.9)";
-      card.style.opacity = "0.7";
-    } else if (offset === 1) {
-      card.style.transform = "translate(calc(-50% + 280px), -50%) scale(0.9)";
-      card.style.opacity = "0.7";
-    } else if (offset === -2) {
-      card.style.transform = "translate(calc(-50% - 520px), -50%) scale(0.7)";
-      card.style.opacity = "0.4";
-    } else if (offset === 2) {
-      card.style.transform = "translate(calc(-50% + 520px), -50%) scale(0.7)";
-      card.style.opacity = "0.4";
-    } else {
-      card.style.transform = "translate(-50%, -50%) scale(0)";
-      card.style.opacity = "0";
-    }
-  });
+// Active le premier élément au chargement
+if (colorOptions.length > 0) {
+  colorOptions[0].classList.add("active");
 }
 
-updateCarousel();
+colorOptions.forEach((option) => {
+  option.addEventListener("click", () => {
+    // Retire active de tous les éléments
+    colorOptions.forEach((item) => {
+      item.classList.remove("active");
+    });
 
-setInterval(() => {
-  current = (current + 1) % cards.length;
-  updateCarousel();
-}, 3000);
+    // Active l'élément cliqué
+    option.classList.add("active");
+
+    // Change l'image
+    const imagePath = option.dataset.image;
+    carImage.src = imagePath;
+
+    // Gestion du type d'image
+    const imageType = option.dataset.type;
+
+    carImage.classList.remove(
+      "image--exterior",
+      "image--interior",
+      "image--wheel"
+    );
+
+    carImage.classList.add(`image--${imageType}`);
+  });
+});
+console.log("JS chargé !");
