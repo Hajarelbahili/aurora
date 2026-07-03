@@ -1,79 +1,106 @@
 gsap.registerPlugin(ScrollTrigger);
 
-/* =========================
-   Animation d'entrée
-========================= */
-const tlTestimonials = gsap.timeline({
-  scrollTrigger: {
-    trigger: ".testimonials",
-    start: "top 75%",
-    toggleActions: "play none none none"
-  }
+const counters = document.querySelectorAll(".stat-card__value");
+
+counters.forEach((counter, index) => {
+  const endValue = parseFloat(counter.textContent);
+
+  const obj = { value: 0 };
+
+  gsap.to(obj, {
+    value: endValue,
+    duration: 2,
+    delay: index * 0.15,
+    ease: "power2.out",
+
+    scrollTrigger: {
+      trigger: ".car-showcase__stats",
+      start: "top 75%",
+      once: true
+    },
+
+    onUpdate: () => {
+      counter.textContent = Number.isInteger(endValue)
+        ? Math.round(obj.value)
+        : obj.value.toFixed(1);
+    }
+  });
+});
+/*gsap text*/
+console.log(gsap);
+// Découpe les textes en lettres
+
+const logoSplit = new SplitType(".navbar-logo", {
+  types: "chars"
 });
 
-tlTestimonials.from(".testimonial-card", {
+const titleSplit = new SplitType(".hero-text", {
+  types: "chars"
+});
+
+const descSplit = new SplitType(".hero-description", {
+  types: "chars"
+});
+
+gsap.set([logoSplit.chars, titleSplit.chars, descSplit.chars], {
+  opacity: 0
+});
+
+gsap.set(".neon-btn", {
   opacity: 0,
-  y: 40,
-  rotateX: 10,
-  duration: 0.8,
-  stagger: 0.15,
-  ease: "power3.out"
+  y: 40
 });
 
-tlTestimonials.from(
-  ".testimonial-card__avatar",
-  {
-    scale: 0,
-    duration: 0.6,
-    stagger: 0.15,
-    ease: "back.out(1.7)"
+const tl = gsap.timeline();
+
+tl.to(logoSplit.chars, {
+  opacity: 1,
+  stagger: 0.12
+})
+
+  .to(
+    titleSplit.chars,
+    {
+      opacity: 1,
+      stagger: 0.06
+    },
+    "+=0.2"
+  )
+
+  .to(
+    descSplit.chars,
+    {
+      opacity: 1,
+      stagger: 0.03
+    },
+    "+=0.3"
+  )
+
+  .to(
+    ".neon-btn",
+    {
+      opacity: 1,
+      y: 0,
+      duration: 0.8,
+      ease: "back.out(1.7)"
+    },
+    "+=0.2"
+  );
+
+/*choose your drive*/
+gsap.from(".car-card", {
+  scrollTrigger: {
+    trigger: ".car-range",
+    start: "top 70%"
   },
-  "-=0.3"
-);
-
-/* =========================
-   Slider
-========================= */
-const track = document.querySelector(".testimonials__track");
-const radios = document.querySelectorAll('input[name="slider"]');
-
-let currentSlide = 0;
-const totalSlides = radios.length;
-
-/* Changement de slide */
-function goToSlide(index) {
-  currentSlide = index;
-
-  gsap.to(track, {
-    xPercent: -(currentSlide * 100),
-    duration: 1,
-    ease: "power2.inOut"
-  });
-
-  radios[currentSlide].checked = true;
-}
-
-/* Slide suivant */
-function nextSlide() {
-  currentSlide++;
-
-  if (currentSlide >= totalSlides) {
-    currentSlide = 0;
-  }
-
-  goToSlide(currentSlide);
-}
-
-/* Auto-play */
-let sliderInterval = setInterval(nextSlide, 4000);
-
-/* Contrôle via les radios */
-radios.forEach((radio, index) => {
-  radio.addEventListener("change", () => {
-    clearInterval(sliderInterval);
-
-    goToSlide(index);
-
-    sliderInterval = setInterval(nextSlide, 4000);
-  });
+  scale: 0.8,
+  opacity: 0,
+  stagger: 0.1
+});
+/*configateur*/
+gsap.to(".image--exterior", {
+  y: -10,
+  duration: 1.5,
+  repeat: -1,
+  yoyo: true
 });
