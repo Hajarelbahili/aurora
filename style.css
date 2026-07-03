@@ -309,8 +309,6 @@ section {
   width: 70%;
   /*background-image: url(imgs/background.webp);
  */
-  background-color: #560000;
-
   position: relative;
   /*
   border-right: 2px solid rgba(1, 1, 71, 0.523); /* Bo  supérieure */
@@ -325,6 +323,7 @@ section {
   color: #fff;
   line-height: 0.9;
   display: inline-block;
+  display: none;
 }
 .car-showcase-label {
   position: absolute;
@@ -1304,6 +1303,37 @@ section {
 
   .footer-brand {
     max-width: 100%;
+  }
+  .car-showcase_titre {
+    display: block;
+  }
+
+  .car-showcase__image {
+    width: 100%;
+    /*background-image: url(imgs/background.webp);
+ */
+
+    position: relative;
+    /*
+  border-right: 2px solid rgba(1, 1, 71, 0.523); /* Bo  supérieure */
+    /*border-bottom: 2px solid rgba(184, 184, 239, 0.297); /* Bordure supérieure */
+  }
+
+  .car-showcase_titre {
+    font-size: 36px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: -3px;
+    color: #fff;
+    line-height: 0.9;
+    display: inline-block;
+  }
+  .car-showcase-label {
+    display: none;
+  }
+  .car-showcase-label::before {
+  }
+  .car-showcase-label::after {
   }
 }
 @media (max-width: 660px) {
